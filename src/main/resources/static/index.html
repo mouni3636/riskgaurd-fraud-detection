@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RiskGuard — AI Fraud Protection for E-Commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#F8F7F4;color:#1A1A1A}
+.topbar{background:#0F0F0F;color:#fff;padding:14px 0}
+.topbar-inner{max-width:1200px;margin:auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Playfair Display',serif;font-size:22px;letter-spacing:.5px}
+.logo span{color:#C9A24B}
+.badge{background:#1E2A1E;color:#7ED491;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.hero{max-width:1200px;margin:32px auto 0;padding:0 24px}
+.hero h1{font-family:'Playfair Display',serif;font-size:42px;line-height:1.1}
+.hero h1 em{color:#C9A24B;font-style:italic}
+.hero p{color:#666;margin-top:12px;font-size:16px;max-width:600px;line-height:1.6}
+.stats{max-width:1200px;margin:24px auto;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:#fff;border:1px solid #EDEAE3;border-radius:16px;padding:20px}
+.stat small{color:#888;text-transform:uppercase;letter-spacing:1px;font-size:11px;font-weight:700}
+.stat b{font-size:32px;display:block;margin-top:8px}
+.stat .green{color:#0E7A3E}.stat .orange{color:#D67A00}.stat .red{color:#C81E1E}
+.main{max-width:1200px;margin:24px auto;padding:0 24px 40px;display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
+.card{background:#fff;border:1px solid #EDEAE3;border-radius:20px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.card h3{font-size:18px;margin-bottom:4px}.card p.sub{color:#888;font-size:13px;margin-bottom:16px}
+label{font-size:12px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:.5px;display:block;margin:14px 0 6px}
+input,select{width:100%;padding:12px 14px;border:1px solid #E2DED6;border-radius:10px;font-size:14px;background:#FBFAF8;outline:none}
+input:focus,select:focus{border-color:#C9A24B;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px}
+.check input{width:18px;height:18px;accent-color:#0F0F0F}
+.btn{width:100%;margin-top:20px;padding:14px;background:#0F0F0F;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+.btn:hover{background:#C9A24B;color:#0F0F0F}
+.result{margin-top:16px;padding:14px;border-radius:12px;background:#F8F7F4;display:none}
+.result.show{display:block}
+.result b{font-size:18px}
+.table-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.refresh{padding:8px 16px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{ text-align:left;padding:12px 8px;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid #EEE}
+td{padding:14px 8px;border-bottom:1px solid #F1EFEA;vertical-align:top}
+.pill{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.pill.ALLOW{background:#E6F4EA;color:#0E7A3E}.pill.REVIEW,.pill.WARN{background:#FFF3D6;color:#9A6700}.pill.BLOCK,.pill.block{background:#FDECEC;color:#C81E1E}
+.score{font-weight:700}
+.footer{text-align:center;color:#999;font-size:12px;padding:20px}
+@media(max-width:900px){.main,.stats{grid-template-columns:1fr}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner"><div class="logo">RiskGuard<span> ◆</span></div><div class="badge">● Live • AI Risk Engine Active</div></div></div>
+
+<div class="hero">
+<h1>Every order, <em>checked in milliseconds.</em></h1>
+<p>RiskGuard scores every checkout with a Python AI risk engine — amount, new user, location, coupon & payment method — and decides ALLOW, REVIEW or BLOCK before money moves.</p>
+</div>
+
+<div class="stats">
+<div class="stat"><small>Total Orders</small><b id="sTotal">-</b></div>
+<div class="stat"><small>Approved</small><b class="green" id="sAllow">-</b></div>
+<div class="stat"><small>Under Review</small><b class="orange" id="sReview">-</b></div>
+<div class="stat"><small>Blocked Fraud</small><b class="red" id="sBlock">-</b></div>
+</div>
+
+<div class="main">
+<div class="card">
+<h3>Simulate Checkout</h3><p class="sub">Try a genuine order vs. a fraud pattern.</p>
+<label>Product</label><input id="product" value="Premium Laptop">
+<label>Customer Name</label><input id="customerName" value="Mounir">
+<label>Email</label><input id="email" value="mounir@example.com">
+<div class="row"><div><label>City</label><input id="city" value="Hyderabad"></div><div><label>Amount ₹ (whole number)</label><input id="amount" type="number" value="4999"></div></div>
+<div class="row"><div><label>Payment</label><select id="paymentMethod"><option>CARD</option><option>COD</option><option>UPI</option></select></div><div><label>Coupon</label><input id="couponCode" placeholder="e.g. FREEDOM50"></div></div>
+<label class="check"><input id="isNewUser" type="checkbox" checked> New customer / new device</label>
+<button class="btn" onclick="checkout()">→ Run Risk Check & Place Order</button>
+<div id="result" class="result"></div>
+<p style="font-size:12px;color:#999;margin-top:12px">💡 Try fraud: Amount 20000 + COD + FREEDOM50 + City Delhi + New User = Score 100 → BLOCK</p>
+</div>
+
+<div class="card">
+<div class="table-head"><div><h3>Live Transaction Feed</h3><p class="sub">From Java + Python + Database</p></div><button class="refresh" onclick="load()">↻ Refresh</button></div>
+<table><thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Score</th><th>Decision</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</div>
+<div class="footer">RiskGuard • Java Spring Boot + Python AI Risk Engine • Built for E-Commerce Fraud Prevention</div>
+
+<script>
+async function checkout(){
+ const data={product:product.value,customerName:customerName.value,email:email.value,city:city.value,paymentMethod:paymentMethod.value,couponCode:couponCode.value,amount:parseInt(amount.value),isNewUser:isNewUser.checked};
+ const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const j=await r.json();
+ const res=document.getElementById('result'); res.classList.add('show');
+ res.innerHTML=`<b>Risk Score: ${j.riskScore}/100 &nbsp;•&nbsp; <span class="pill ${j.decision}">${j.decision}</span></b><p style="margin-top:8px;color:#555;line-height:1.5">${j.reason||''}</p><p style="font-size:12px;color:#888;margin-top:6px">${j.aiExplanation||''}</p>`;
+ load();
+}
+async function load(){
+ const r=await fetch('/api/orders'); const list=await r.json();
+ const norm=d=>String(d||'').toUpperCase();
+ sTotal.textContent=list.length;
+ sAllow.textContent=list.filter(o=>norm(o.decision)==='ALLOW').length;
+ sReview.textContent=list.filter(o=>['REVIEW','WARN'].includes(norm(o.decision))).length;
+ sBlock.textContent=list.filter(o=>norm(o.decision)==='BLOCK').length;
+ rows.innerHTML=list.slice().reverse().map(o=>`<tr><td><b>#${o.id}</b><br><span style="color:#888">${o.product}</span></td><td>${o.customerName}<br><span style="color:#888;font-size:12px">${o.city}</span></td><td>₹${o.amount}</td><td class="score">${o.riskScore}</td><td><span class="pill ${o.decision}">${o.decision}</span></td><td style="color:#666;font-size:13px;max-width:260px">${o.reason||''}</td></tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:#999">No orders yet</td></tr>';
+}
+load();
+</script>
+</body>
+</html>
