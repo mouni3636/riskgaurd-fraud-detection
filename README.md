@@ -35,14 +35,35 @@ https://github.com/user-attachments/assets/e72732f8-d724-4e4f-b4c3-e3ecf4de527b
 
 How It Works
 
-1. User makes a banking transaction.
-2. Transaction is sent to Spring Boot backend.
-3. Backend sends transaction details to Python AI service.
-4. Gemini AI analyzes the transaction for fraud patterns.
-5. AI returns a risk score from 0 to 100.
-6. If score is high, transaction is flagged as fraud.
-7. Dashboard shows the result live with alert.
+1. Customer Places an Order
+    The customer enters the product details, name, email, location, order amount, payment method, and coupon information.
+2. Order Details Are Submitted
+    The Java Spring Boot backend receives the checkout request and processes the order details.
+3. Risk Assessment
+    The backend sends the relevant transaction details to the Python Flask risk assessment service for analysis.
+4. Risk Analysis
+    The risk engine evaluates factors such as order amount, new customers, unfamiliar devices, location, payment method, and suspicious coupon usage. AI-based analysis and risk rules help identify potentially fraudulent patterns.
+5. Risk Score Calculation
+    The system calculates a risk score from 0 to 100 based on the configured risk assessment logic.
+6. Decision Making
+    Based on the risk score and configured rules, the system assigns one of three decisions:
+    * ALLOW: The order is considered low risk.
+    * REVIEW: The order requires further verification.
+    * BLOCK: The order is identified as high risk and is blocked by the system.
+7. Dashboard Updates
+    The dashboard displays order statistics, risk scores, decisions, and transaction details so users can monitor the results.
+8. Data Storage
+    MySQL stores transaction records and related risk assessment results for future reference.
 
+System Architecture
+
+Customer → Frontend Dashboard → Java Spring Boot Backend → Python Flask Risk Engine → Risk Assessment Result → Dashboard
+
+MySQL is used to store transaction information and assessment results.
+
+Project Objective
+
+RiskGuard aims to help e-commerce platforms identify potentially fraudulent orders before checkout is completed, reduce financial risks, and support safer online transactions.
 Tech Stack
 
 * Java - Backend logic
