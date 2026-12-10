@@ -25,9 +25,13 @@ Technologies Used
 
 ##Project DEMO
 
-https://github.com/user-attachments/assets/demo.mov
 
-https://github.com/user-attachments/assets/02d306d0-b887-4bce-8a08-c6bd6960e603
+
+https://github.com/user-attachments/assets/e72732f8-d724-4e4f-b4c3-e3ecf4de527b
+
+
+
+
 
 How It Works
 
